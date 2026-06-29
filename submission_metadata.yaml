@@ -1,0 +1,53 @@
+team_name: "CHINTAPANDUCHATA"
+
+primary_contact:
+  name: "Varun Keshetti"
+  email: "varunkeshetti@gmail.com"
+  phone: "+91-9652965380"
+
+team_members:
+  - name: "Varun Keshetti"
+    email: "varunkeshetti@gmail.com"
+    role: "Team Lead"
+
+github_repo: "https://github.com/varunkeshetti/REDROB--RANKER"
+
+sandbox_link: "https://colab.research.google.com/drive/1VcWPZRAoDI92eGW8iQH8h0NzIfgVZ2kp?usp=sharing"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "MacBook Pro"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.9"
+  os: "macOS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude for architecture design, code generation, and presentation.
+  No candidate data was fed to any external LLM during ranking.
+  The ranking step runs fully offline with zero API calls.
+
+methodology_summary: |
+  Multi-signal hybrid scorer with 7 components: skills coverage (28%),
+  career trajectory (25%), title/role fit (18%), experience years (12%),
+  behavioral signals (12%), location (3%), education (2%). Skills scoring
+  checks semantic category coverage across embeddings, vector DBs, retrieval,
+  and Python ecosystem — not keyword matching. Career scorer penalizes
+  consulting-only backgrounds and rewards production deployment signals.
+  Honeypot detection via 4 cross-validation checks. Behavioral availability
+  multiplier from 23 platform signals. Runs in ~60s on CPU for 100K candidates.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
