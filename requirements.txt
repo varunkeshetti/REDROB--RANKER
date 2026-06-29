@@ -1,0 +1,4 @@
+# Redrob Ranker — Python dependencies
+# This system uses only Python standard library modules.
+# No pip installs required to run rank.py.
+# Python 3.9+ required. LS
